@@ -1,0 +1,1378 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../markdown/">
+      
+      
+        <link rel="next" href="../../t03_teams/git_teams/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.7">
+    
+    
+      
+        <title>Git y mkdocs - Zona Git/GitHub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.8608ea7d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mkdocs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Zona Git/GitHub" class="md-header__button md-logo" aria-label="Zona Git/GitHub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Zona Git/GitHub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Git y mkdocs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Zona Git/GitHub" class="md-nav__button md-logo" aria-label="Zona Git/GitHub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Zona Git/GitHub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Inicio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Intro
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Intro
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t01/01_git_y_github/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Git y GitHub
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t01/02_git_local/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Git Local
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t01/03_git_intro_merge/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fusiones
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t01/04_git_y_PAT/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Github y PAT
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Documentación
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Documentación
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git_pages/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pages de GitHub
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pages y DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Markdown
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            Markdown
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../markdown/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Intro
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Git y mkdocs
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Git y mkdocs
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-crear-repositorio-y-clonar" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Crear repositorio y clonar
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-instalar-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Instalar mkdocs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-crear-el-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Crear el proyecto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-modo-desarrollo" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Modo desarrollo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-crear-la-documentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Crear la documentación
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Crear la documentación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-temas" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1. Temas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2. Build
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-despliegue" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Despliegue
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-anexos" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Anexos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Anexos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-enlaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1. Enlaces
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-instalacion-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2. Instalación mkdocs
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-instalacion-mkdocs-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3. Instalación mkdocs Windows
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Amplia
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Amplia
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t03_teams/git_teams/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Teams
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t03_teams/git_teams_tarea/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Teams Ejercicio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Utiles
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Utiles
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../utiles/git_vscode/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Git y VSCode
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dudas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dudas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../utiles/git_como_drive_UTILES/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Git como Drive
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://m.xkcd.com/1597/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Chiste
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-crear-repositorio-y-clonar" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Crear repositorio y clonar
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-instalar-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Instalar mkdocs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-crear-el-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Crear el proyecto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-modo-desarrollo" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Modo desarrollo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-crear-la-documentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Crear la documentación
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Crear la documentación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-temas" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1. Temas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2. Build
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-despliegue" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Despliegue
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-anexos" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Anexos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Anexos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-enlaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1. Enlaces
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-instalacion-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2. Instalación mkdocs
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-instalacion-mkdocs-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3. Instalación mkdocs Windows
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="mkdocs">mkdocs<a class="headerlink" href="#mkdocs" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>MkDocs: Project documentation with Markdown.</p>
+<p>MkDocs is a fast, simple and downright gorgeous static site generator that's geared towards building project documentation. Documentation source files are written in Markdown, and configured with a single YAML configuration file.
+<a href="https://www.mkdocs.org">https://www.mkdocs.org</a>.</p>
+</blockquote>
+<p>La idea es:</p>
+<ul>
+<li>simplificar el trabajo de documentar,</li>
+<li>poder hacerlo en Markdown.</li>
+<li>añadir de forma simple estilos, diseño adaptativo, barra de búsquedas, índices automáticos, etc.</li>
+<li>desplegar en Github</li>
+</ul>
+<p>Pasos a dar:</p>
+<ol>
+<li>Crear un repositoprio en GitHub y clonarlo en local.</li>
+<li>Instalar <code>mkdocs</code> (se usa un entorno virtual Python).</li>
+<li>
+<p>Usando como guía <a href="https://www.mkdocs.org/getting-started/#getting-started-with-mkdocs">Getting Started with MkDocs</a></p>
+<ul>
+<li>Crear proyecto dentro de directorio clonado</li>
+<li>Lanzar mkdocs en local para ver cambios en vivo antes de subirlos a GitHub.</li>
+<li>Añadir ficheros en formato Markdown</li>
+<li>Modificar el fichero de configuración para que indexe los ficheros añadidos.</li>
+<li>Modificar el tema por defecto</li>
+</ul>
+</li>
+<li>
+<p>Una vez terminado desplegar en GitHub y ver el resultado: se activa Pages y crea una rama de nombre <code>gh-pages</code> donde sube el sitio web generado.</p>
+</li>
+</ol>
+<h2 id="1-crear-repositorio-y-clonar">1. Crear repositorio y clonar<a class="headerlink" href="#1-crear-repositorio-y-clonar" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Acceda a GitHub y cree un repositorio público con Fichero <code>README.md</code>.</li>
+<li>Clone el repositorio en local</li>
+<li>Acceda al directorio creado con el comando <code>cd</code></li>
+</ol>
+<blockquote>
+<p><strong>Aviso</strong>: a lo largo de estos ejemplos se ha usado el acceso HTTPS a Github mediante el uso de token.</p>
+</blockquote>
+<p>La ejecución de esos tres pasos será similar a esta:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">alu@xd13:~/varios$ </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/angoies/Demo-mkdocs.git
+<span class="go">Clonando en &#39;Demo-mkdocs&#39;...</span>
+<span class="go">remote: Enumerating objects: 3, done.</span>
+<span class="go">remote: Counting objects: 100% (3/3), done.</span>
+<span class="go">remote: Compressing objects: 100% (2/2), done.</span>
+<span class="go">remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)</span>
+<span class="go">Recibiendo objetos: 100% (3/3), listo.</span>
+<span class="gp">alu@xd13:~/varios$ </span><span class="nb">cd</span><span class="w"> </span>Demo-mkdocs/
+<span class="gp">alu@xd13:~/varios/Demo-mkdocs$ </span>
+</code></pre></div>
+<h2 id="2-instalar-mkdocs">2. Instalar mkdocs<a class="headerlink" href="#2-instalar-mkdocs" title="Permanent link">&para;</a></h2>
+<p>Se utiliza un entorno virtual Python:</p>
+<div class="highlight"><pre><span></span><code>alu@xd13:~/varios/Demo-mkdocs$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
+alu@xd13:~/varios/Demo-mkdocs$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>venv/bin/activate
+<span class="o">(</span>venv<span class="o">)</span><span class="w"> </span>alu@xd13:~/varios/Demo-mkdocs$
+</code></pre></div>
+<p>sobre el que se instala <code>mkdocs</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="o">(</span>venv<span class="o">)</span><span class="w"> </span>alu@xd13:~/varios/Demo-mkdocs$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>mkdocs
+Collecting<span class="w"> </span>mkdocs
+<span class="w">  </span>Downloading<span class="w"> </span>mkdocs-1.6.1-py3-none-any.whl.metadata<span class="w"> </span><span class="o">(</span><span class="m">6</span>.0<span class="w"> </span>kB<span class="o">)</span>
+...
+<span class="o">(</span>venv<span class="o">)</span><span class="w"> </span>alu@xd13:~/varios/Demo-mkdocs$
+</code></pre></div>
+<blockquote>
+<p><strong>Aviso</strong>: ver anexo si no está instalado <code>venv</code> o Python</p>
+</blockquote>
+<h2 id="3-crear-el-proyecto">3. Crear el proyecto<a class="headerlink" href="#3-crear-el-proyecto" title="Permanent link">&para;</a></h2>
+<p>Para crear un proyecto de documentación usamos el comando <code>mkdocs new &lt;dir&gt;</code>, que crea un directorio para ese proyecto y dentro un fichero de configuración <code>mkdocs.yml</code>, un directorio <code>docs</code>  y dentro de este un fichero <code>index.md</code> inicial. En <code>docs</code> es donde crearemos y editaremos nuestros ficheros en Markdown.</p>
+<p>En este caso, al estar ya creado el directorio del proyecto, se usa el directorio actual como destino <code>mkdocs new .</code> :</p>
+<div class="highlight"><pre><span></span><code><span class="o">(</span>venv<span class="o">)</span><span class="w"> </span>alu@xd13:~/varios/Demo-mkdocs$<span class="w"> </span>mkdocs<span class="w"> </span>new<span class="w"> </span>.
+INFO<span class="w">    </span>-<span class="w">  </span>Writing<span class="w"> </span>config<span class="w"> </span>file:<span class="w"> </span>./mkdocs.yml
+INFO<span class="w">    </span>-<span class="w">  </span>Writing<span class="w"> </span>initial<span class="w"> </span>docs:<span class="w"> </span>./docs/index.md
+<span class="o">(</span>venv<span class="o">)</span><span class="w"> </span>alu@xd13:~/varios/Demo-mkdocs$<span class="w"> </span>ls<span class="w"> </span>-al
+total<span class="w"> </span><span class="m">28</span>
+drwxrwxr-x<span class="w"> </span><span class="m">5</span><span class="w"> </span>alu<span class="w"> </span>alu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>mar<span class="w"> </span><span class="m">26</span><span class="w"> </span><span class="m">11</span>:30<span class="w"> </span>.
+drwxrwxr-x<span class="w"> </span><span class="m">6</span><span class="w"> </span>alu<span class="w"> </span>alu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>mar<span class="w"> </span><span class="m">26</span><span class="w"> </span><span class="m">11</span>:21<span class="w"> </span>..
+drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </span>alu<span class="w"> </span>alu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>mar<span class="w"> </span><span class="m">26</span><span class="w"> </span><span class="m">11</span>:30<span class="w"> </span>docs
+drwxrwxr-x<span class="w"> </span><span class="m">8</span><span class="w"> </span>alu<span class="w"> </span>alu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>mar<span class="w"> </span><span class="m">26</span><span class="w"> </span><span class="m">11</span>:21<span class="w"> </span>.git
+-rw-rw-r--<span class="w"> </span><span class="m">1</span><span class="w"> </span>alu<span class="w"> </span>alu<span class="w">   </span><span class="m">19</span><span class="w"> </span>mar<span class="w"> </span><span class="m">26</span><span class="w"> </span><span class="m">11</span>:30<span class="w"> </span>mkdocs.yml
+-rw-rw-r--<span class="w"> </span><span class="m">1</span><span class="w"> </span>alu<span class="w"> </span>alu<span class="w">   </span><span class="m">55</span><span class="w"> </span>mar<span class="w"> </span><span class="m">26</span><span class="w"> </span><span class="m">11</span>:21<span class="w"> </span>README.md
+drwxrwxr-x<span class="w"> </span><span class="m">5</span><span class="w"> </span>alu<span class="w"> </span>alu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>mar<span class="w"> </span><span class="m">26</span><span class="w"> </span><span class="m">11</span>:23<span class="w"> </span>venv
+<span class="o">(</span>venv<span class="o">)</span><span class="w"> </span>alu@xd13:~/varios/Demo-mkdocs$<span class="w"> </span>
+</code></pre></div>
+<h2 id="4-modo-desarrollo">4. Modo desarrollo<a class="headerlink" href="#4-modo-desarrollo" title="Permanent link">&para;</a></h2>
+<p>Con el comando <code>mkdocs serve</code>  se inicia un servidor web de desarrollo (en la URL <code>http://127.0.0.1:8000/</code>) que muestra el resultado de mkdocs en formato web:</p>
+<p><img alt="mkdocs-01" src="../figuras/mkdocs-01.png" /></p>
+<p>El servidor soporta auto-reload, y reconstruye la documentación si hay cambios en el fichero de configuración o en el directorio de documentación.</p>
+<p>Por ejemplo, si edita <code>index.md</code> y cambia el título de dicha página  <code>mkdocs serve</code> lo detecta (<code>INFO - [17:07:16] Detected file changes</code>) y reconstruye la documentación (<code>INFO - Building documentation...</code>) :</p>
+<p><img alt="mkdocs-02" src="../figuras/mkdocs-02.png" /></p>
+<p>Ahora el proceso quedaría:</p>
+<ol>
+<li>Preparar la documentación en ficheros Markdown, figuras, enlaces, etc.</li>
+<li>Subirla a un hosting, en esta práctica GitHub.</li>
+</ol>
+<h2 id="5-crear-la-documentacion">5. Crear la documentación<a class="headerlink" href="#5-crear-la-documentacion" title="Permanent link">&para;</a></h2>
+<p><code>mkdocs</code> convertirá sus ficheros markdown en ficheros HTML y les añadirá estilos CSS y comportamiento dinámico con javascriopt. Crea índices con las cabeceras de nivel que encuentra en los ficheros fuente. Y  genera una barra de navegación que permite navegar secuencialmente. Por si fuera poco incorpora un buscador y un comportamiento adaptativo.</p>
+<p>Si tiene varios ficheros que desea referenciar en la barra de navegación hay que hacerlo en el fichero <code>mkdocs.yml</code>, apartado <code>nav</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">site_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ejemplo uso mkdocs</span>
+<span class="nt">site_url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://local.com</span>
+<span class="nt">nav</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Home</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">index.md</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Ejercicios</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">E01</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ejercicio_01.md</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">E02</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ejercicio_02.md</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Sobre nosotros</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">about.md</span>
+<span class="nt">theme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">readthedocs</span>
+</code></pre></div>
+<h3 id="51-temas">5.1. Temas<a class="headerlink" href="#51-temas" title="Permanent link">&para;</a></h3>
+<p>Si quiere modificar el tema (por defecto utiliza uno llamado <em>mkdocs</em>) debe usar  el fichero de configuración e indicar otro tema. En este caso se usa el tema <em>readthedocs</em> ya incluido en mkdocs.</p>
+<p>Hay temas adicionales disponibles <a href="https://github.com/mkdocs/mkdocs/wiki/MkDocs-Themes">en este enlace</a></p>
+<h3 id="52-build">5.2. Build<a class="headerlink" href="#52-build" title="Permanent link">&para;</a></h3>
+<p>Una vez haya terminado de trabajar con su documentación podría hacer un <code>build</code> de la misma. Esto genera un directorio <code>site</code> con todo el HTML, estilos, javascript, imágenes, fuentes, etc:</p>
+<div class="highlight"><pre><span></span><code><span class="o">(</span>venv<span class="o">)</span><span class="w"> </span>alu@xd13:~/varios/Demo-mkdocs$<span class="w"> </span>mkdocs<span class="w"> </span>build
+INFO<span class="w">    </span>-<span class="w">  </span>Cleaning<span class="w"> </span>site<span class="w"> </span>directory
+INFO<span class="w">    </span>-<span class="w">  </span>Building<span class="w"> </span>documentation<span class="w"> </span>to<span class="w"> </span>directory:<span class="w"> </span>/home/alu/varios/Demo-mkdocs/site
+INFO<span class="w">    </span>-<span class="w">  </span>Documentation<span class="w"> </span>built<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span>.04<span class="w"> </span>seconds
+<span class="o">(</span>venv<span class="o">)</span><span class="w"> </span>alu@xd13:~/varios/Demo-mkdocs$<span class="w"> </span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(venv)</span> <span class="gp">alu@xd13:~/varios/Demo-mkdocs$ </span>ls<span class="w"> </span>-l<span class="w"> </span>site/
+<span class="go">total 44</span>
+<span class="go">-rw-rw-r-- 1 alu alu 5305 mar 26 11:36 404.html</span>
+<span class="go">drwxrwxr-x 2 alu alu 4096 mar 26 11:36 css</span>
+<span class="go">drwxrwxr-x 2 alu alu 4096 mar 26 11:36 img</span>
+<span class="go">-rw-rw-r-- 1 alu alu 7058 mar 26 11:36 index.html</span>
+<span class="go">drwxrwxr-x 2 alu alu 4096 mar 26 11:36 js</span>
+<span class="go">drwxrwxr-x 2 alu alu 4096 mar 26 11:36 search</span>
+<span class="go">-rw-rw-r-- 1 alu alu  109 mar 26 11:36 sitemap.xml</span>
+<span class="go">-rw-rw-r-- 1 alu alu  127 mar 26 11:36 sitemap.xml.gz</span>
+<span class="go">drwxrwxr-x 2 alu alu 4096 mar 26 11:36 webfonts</span>
+<span class="gp gp-VirtualEnv">(venv)</span> <span class="gp">alu@xd13:~/varios/Demo-mkdocs$ </span>
+</code></pre></div>
+<h2 id="6-despliegue">6. Despliegue<a class="headerlink" href="#6-despliegue" title="Permanent link">&para;</a></h2>
+<p>Si quisiera desplegarlo en un hosting sólo tendría que subir el directorio <code>site</code>. Pero nuestro objetivo es desplegarlo sobre GitHub Pages, y eso lo hace de una forma muy sencilla <code>mkdocs</code>. Y es lo que se presenta en  este apartado.</p>
+<p>Antes de continuar y para evitar por error que el entorno virtual (el directorio <code>venv</code>) sea parte del repositorio se recomienda crear el fichero <code>.gitignore</code>. Este contendra las lista de los ficheros y directorios que no queremos que formen parte del repositorio.</p>
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(venv)</span> <span class="gp">alu@xd13:~/varios/Demo-mkdocs$ </span>nano<span class="w"> </span>.gitignore
+<span class="gp gp-VirtualEnv">(venv)</span> <span class="gp">alu@xd13:~/varios/Demo-mkdocs$ </span>cat<span class="w"> </span>.gitignore<span class="w"> </span>
+<span class="go">venv/</span>
+<span class="gp gp-VirtualEnv">(venv)</span> <span class="gp">alu@xd13:~/varios/Demo-mkdocs$ </span>
+</code></pre></div>
+<p>Ahora puede hacer el <em>deploy</em> de la documentación con el comando <code>mkdocs gh-deploy</code>. Este comando hace el <em>build</em> de la documentación, la mueve a una rama<code>gh-pages</code> y hace un <em>push</em> al remoto:</p>
+<div class="highlight"><pre><span></span><code><span class="o">(</span>venv<span class="o">)</span><span class="w"> </span>alu@xd13:~/varios/Demo-mkdocs$<span class="w"> </span>mkdocs<span class="w"> </span>gh-deploy
+INFO<span class="w">    </span>-<span class="w">  </span>Cleaning<span class="w"> </span>site<span class="w"> </span>directory
+INFO<span class="w">    </span>-<span class="w">  </span>Building<span class="w"> </span>documentation<span class="w"> </span>to<span class="w"> </span>directory:<span class="w"> </span>/home/alu/varios/Demo-mkdocs/site
+INFO<span class="w">    </span>-<span class="w">  </span>Documentation<span class="w"> </span>built<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span>.05<span class="w"> </span>seconds
+WARNING<span class="w"> </span>-<span class="w">  </span>Version<span class="w"> </span>check<span class="w"> </span>skipped:<span class="w"> </span>No<span class="w"> </span>version<span class="w"> </span>specified<span class="w"> </span><span class="k">in</span><span class="w"> </span>previous<span class="w"> </span>deployment.
+INFO<span class="w">    </span>-<span class="w">  </span>Copying<span class="w"> </span><span class="s1">&#39;/home/alu/varios/Demo-mkdocs/site&#39;</span><span class="w"> </span>to<span class="w"> </span><span class="s1">&#39;gh-pages&#39;</span><span class="w"> </span>branch<span class="w"> </span>and<span class="w"> </span>pushing<span class="w"> </span>to<span class="w"> </span>GitHub.
+Enumerando<span class="w"> </span>objetos:<span class="w"> </span><span class="m">37</span>,<span class="w"> </span>listo.
+Contando<span class="w"> </span>objetos:<span class="w"> </span><span class="m">100</span>%<span class="w"> </span><span class="o">(</span><span class="m">37</span>/37<span class="o">)</span>,<span class="w"> </span>listo.
+Compresión<span class="w"> </span>delta<span class="w"> </span>usando<span class="w"> </span>hasta<span class="w"> </span><span class="m">4</span><span class="w"> </span>hilos
+Comprimiendo<span class="w"> </span>objetos:<span class="w"> </span><span class="m">100</span>%<span class="w"> </span><span class="o">(</span><span class="m">36</span>/36<span class="o">)</span>,<span class="w"> </span>listo.
+Escribiendo<span class="w"> </span>objetos:<span class="w"> </span><span class="m">100</span>%<span class="w"> </span><span class="o">(</span><span class="m">37</span>/37<span class="o">)</span>,<span class="w"> </span><span class="m">827</span>.52<span class="w"> </span>KiB<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="m">11</span>.33<span class="w"> </span>MiB/s,<span class="w"> </span>listo.
+Total<span class="w"> </span><span class="m">37</span><span class="w"> </span><span class="o">(</span>delta<span class="w"> </span><span class="m">1</span><span class="o">)</span>,<span class="w"> </span>reused<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">(</span>delta<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>pack-reused<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">(</span>from<span class="w"> </span><span class="m">0</span><span class="o">)</span>
+remote:<span class="w"> </span>Resolving<span class="w"> </span>deltas:<span class="w"> </span><span class="m">100</span>%<span class="w"> </span><span class="o">(</span><span class="m">1</span>/1<span class="o">)</span>,<span class="w"> </span><span class="k">done</span>.
+remote:<span class="w"> </span>
+remote:<span class="w"> </span>Create<span class="w"> </span>a<span class="w"> </span>pull<span class="w"> </span>request<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s1">&#39;gh-pages&#39;</span><span class="w"> </span>on<span class="w"> </span>GitHub<span class="w"> </span>by<span class="w"> </span>visiting:
+remote:<span class="w">      </span>https://github.com/angoies/Demo-mkdocs/pull/new/gh-pages
+remote:<span class="w"> </span>
+To<span class="w"> </span>https://github.com/angoies/Demo-mkdocs.git
+<span class="w"> </span>*<span class="w"> </span><span class="o">[</span>new<span class="w"> </span>branch<span class="o">]</span><span class="w">      </span>gh-pages<span class="w"> </span>-&gt;<span class="w"> </span>gh-pages
+INFO<span class="w">    </span>-<span class="w">  </span>Your<span class="w"> </span>documentation<span class="w"> </span>should<span class="w"> </span>shortly<span class="w"> </span>be<span class="w"> </span>available<span class="w"> </span>at:<span class="w"> </span>https://angoies.github.io/Demo-mkdocs/
+<span class="o">(</span>venv<span class="o">)</span><span class="w"> </span>alu@xd13:~/varios/Demo-mkdocs$<span class="w"> </span>
+</code></pre></div>
+<p>Además nos informa que en breve (<em>shortly</em>) la documentación estará disponible  en la URL <code>https://angoies.github.io/Demo-mkdocs/</code></p>
+<p>Nuevamente el proceso se realiza con Actions, puede comprobarlo en la pestaña Actions del repositorio:
+<img alt="mkdocs-06" src="../figuras/mkdocs-06.png" /></p>
+<p>O en la de código:</p>
+<p><img alt="mkdocs-07" src="../figuras/mkdocs-07.png" /></p>
+<p>Y ver la URL</p>
+<p><img alt="mkdocs-08" src="../figuras/mkdocs-08.png" /></p>
+<h2 id="7-anexos">7. Anexos<a class="headerlink" href="#7-anexos" title="Permanent link">&para;</a></h2>
+<h3 id="71-enlaces">7.1. Enlaces<a class="headerlink" href="#71-enlaces" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Mkdocs: <a href="https://www.mkdocs.org/">https://www.mkdocs.org/</a></li>
+</ul>
+<h3 id="72-instalacion-mkdocs">7.2. Instalación mkdocs<a class="headerlink" href="#72-instalacion-mkdocs" title="Permanent link">&para;</a></h3>
+<p>Debe tener instalado previamente:</p>
+<ul>
+<li><code>python3</code></li>
+<li><code>python-venv</code></li>
+</ul>
+<p>Si no los tiene instalados:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># apt install python3</span>
+<span class="c1"># apt install python3-venv</span>
+</code></pre></div>
+<p>Luego cree un entorno virtual en el repositorio:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>mivenv
+</code></pre></div>
+<p>Ese comando crea un directorio de nombre <code>mivenv</code>.  Añadir el entorno virtual al fichero <code>.gitignore</code>:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;mivenv&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>.gitignore
+$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;.gitignore&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>.gitignore
+</code></pre></div>
+<p>Activar el entorno virtual creado en <code>mienv</code>:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>mivenv/bin/activate
+<span class="o">(</span>mivenv<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>
+</code></pre></div>
+<p>Observe como ahora el prompt muestra entre paréntesis el nombre del entorno virtual.</p>
+<p>Ahora instale el modulo <code>mkdocs</code> con la utilidad <code>pip</code> en el entorno virtual:</p>
+<div class="highlight"><pre><span></span><code><span class="o">(</span>mivenv<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>mkdocs
+...
+<span class="o">(</span>mivenv<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>
+</code></pre></div>
+<p>Y ya puede usar <code>mkdocs</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="o">(</span>mivenv<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>mkdocs<span class="w"> </span>
+</code></pre></div>
+<p>Al terminar de trabajar con el entorno:</p>
+<div class="highlight"><pre><span></span><code><span class="o">(</span>mivenv<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>deactivate
+$<span class="w"> </span>
+</code></pre></div>
+<p>Una vez fuera del entorno virtual no es posible acceder a mkdocs</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>mkdocs
+bash:<span class="w"> </span>mkdocs:<span class="w"> </span>orden<span class="w"> </span>no<span class="w"> </span>encontrada
+$<span class="w"> </span>
+</code></pre></div>
+<p>Si desea eliminar el entorno virtual basta con borrar el directorio <code>mienv</code></p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>mienv
+$<span class="w"> </span>
+</code></pre></div>
+<h3 id="73-instalacion-mkdocs-windows">7.3. Instalación mkdocs Windows<a class="headerlink" href="#73-instalacion-mkdocs-windows" title="Permanent link">&para;</a></h3>
+<p>Pasos a dar:</p>
+<ul>
+<li>
+<p>Instalar python (y quizás haga falta pip, opcional venv)</p>
+</li>
+<li>
+<p>Descargar <a href="https://www.python.org/">https://www.python.org/</a></p>
+</li>
+<li>Instalar seleccionando en primera pantalla <strong>"Add Python.exe to PATH"</strong></li>
+<li>
+<p>Probar instalación:</p>
+<div class="highlight"><pre><span></span><code>User@WinDev2004Eval<span class="w"> </span>MINGW64<span class="w"> </span>~
+$<span class="w"> </span>python<span class="w"> </span>--version
+Python<span class="w"> </span><span class="m">3</span>.12.2
+
+User@WinDev2004Eval<span class="w"> </span>MINGW64<span class="w"> </span>~
+$<span class="w"> </span>pip<span class="w"> </span>--version
+pip<span class="w"> </span><span class="m">24</span>.0<span class="w"> </span>from<span class="w"> </span>C:<span class="se">\U</span>sers<span class="se">\U</span>ser<span class="se">\A</span>ppData<span class="se">\L</span>ocal<span class="se">\P</span>rograms<span class="se">\P</span>ython<span class="se">\P</span>ython312<span class="se">\L</span>ib<span class="se">\s</span>ite-packages<span class="se">\p</span>ip<span class="w"> </span><span class="o">(</span>python<span class="w"> </span><span class="m">3</span>.12<span class="o">)</span>
+
+User@WinDev2004Eval<span class="w"> </span>MINGW64<span class="w"> </span>~
+$<span class="w"> </span>
+</code></pre></div>
+</li>
+<li>
+<p>Instalar <code>mkdocs</code>:</p>
+<div class="highlight"><pre><span></span><code>User@WinDev2004Eval<span class="w"> </span>MINGW64<span class="w"> </span>~
+$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>mkdocs
+Collecting<span class="w"> </span>mkdocs
+Downloading<span class="w"> </span>mkdocs-1.5.3-py3-none-any.whl.metadata<span class="w"> </span><span class="o">(</span><span class="m">6</span>.2<span class="w"> </span>kB<span class="o">)</span>
+
+...
+Installing<span class="w"> </span>collected<span class="w"> </span>packages:<span class="w"> </span>...
+Successfully<span class="w"> </span>installed<span class="w"> </span>....
+
+User@WinDev2004Eval<span class="w"> </span>MINGW64<span class="w"> </span>~
+$<span class="w"> </span>
+</code></pre></div>
+<p>Y probar la instalación</p>
+<div class="highlight"><pre><span></span><code>User@WinDev2004Eval<span class="w"> </span>MINGW64<span class="w"> </span>~
+$<span class="w"> </span>mkdocs.exe<span class="w"> </span>--version
+mkdocs,<span class="w"> </span>version<span class="w"> </span><span class="m">1</span>.5.3<span class="w"> </span>from<span class="w"> </span>C:<span class="se">\U</span>sers<span class="se">\U</span>ser<span class="se">\A</span>ppData<span class="se">\L</span>ocal<span class="se">\P</span>rograms<span class="se">\P</span>ython<span class="se">\P</span>ython312<span class="se">\L</span>ib<span class="se">\s</span>ite-packages<span class="se">\m</span>kdocs<span class="w"> </span><span class="o">(</span>Python<span class="w"> </span><span class="m">3</span>.12<span class="o">)</span>
+
+User@WinDev2004Eval<span class="w"> </span>MINGW64<span class="w"> </span>~
+$
+</code></pre></div>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["content.code.copy"], "search": "../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c8b220af.min.js"></script>
+      
+        <script src="../../js/open_in_new_tab.js"></script>
+      
+    
+  </body>
+</html>
